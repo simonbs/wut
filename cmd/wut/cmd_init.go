@@ -116,12 +116,15 @@ _wut_completions() {
   fi
 }
 
-complete -F _wut_completions wut
-
 # zsh completion
 if [[ -n ${ZSH_VERSION-} ]]; then
+  if (( ! $+functions[compdef] || ! $+parameters[_comps] )); then
+    autoload -U +X compinit && compinit
+  fi
   autoload -U +X bashcompinit && bashcompinit
-fi`
+fi
+
+complete -F _wut_completions wut`
 	fmt.Println(wrapper)
 }
 
