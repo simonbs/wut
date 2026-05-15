@@ -10,13 +10,13 @@ import (
 func TestCmdInitLoadsZshBashCompletionBeforeRegisteringCompletion(t *testing.T) {
 	output := captureStdout(t, cmdInit)
 
-	compdefCheck := strings.Index(output, "if (( ! $+functions[compdef] )); then")
+	compdefCheck := strings.Index(output, "if (( ! $+functions[compdef] || ! $+parameters[_comps] )); then")
 	compinitSetup := strings.Index(output, "  autoload -U +X compinit && compinit")
 	bashcompinitSetup := strings.Index(output, "autoload -U +X bashcompinit && bashcompinit")
 	registerCompletion := strings.Index(output, "complete -F _wut_completions wut")
 
 	if compdefCheck == -1 {
-		t.Fatal("init output must check whether compdef is already available")
+		t.Fatal("init output must check whether compdef and _comps are already available")
 	}
 	if compinitSetup == -1 {
 		t.Fatal("init output is missing zsh compinit setup")

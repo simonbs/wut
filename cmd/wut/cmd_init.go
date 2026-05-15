@@ -118,7 +118,7 @@ _wut_completions() {
 
 # zsh completion
 if [[ -n ${ZSH_VERSION-} ]]; then
-  if (( ! $+functions[compdef] )); then
+  if (( ! $+functions[compdef] || ! $+parameters[_comps] )); then
     autoload -U +X compinit && compinit
   fi
   autoload -U +X bashcompinit && bashcompinit
